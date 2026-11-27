@@ -25,18 +25,18 @@
        Zero Black Box-Shadows · Whisper-Thin Cyan Hairlines · Starfield Depth
        ========================================================================== */
     :root {
-      --bg-obsidian: #010509;
-      --bg-midnight: #030C14;
-      --cyan-deep: #0C4A6E;
-      --cyan-core: #0284C7;
-      --cyan-glow: #38BDF8;
-      --cyan-bright: #22D3EE;
-      --ice-text: #E0F2FE;
-      --slate-soft: #94A3B8;
-      --widget-tint: rgba(4, 16, 28, 0.22);
-      --widget-tint-hover: rgba(6, 22, 38, 0.34);
-      --widget-border: rgba(56, 189, 248, 0.14);
-      --widget-border-hover: rgba(56, 189, 248, 0.32);
+      --bg-obsidian: #050608;
+      --bg-midnight: #0D1015;
+      --cyan-deep: #3B3224;
+      --cyan-core: #B48A4E;
+      --cyan-glow: #E2C08D;
+      --cyan-bright: #F3DEC0;
+      --ice-text: #FAF6F0;
+      --slate-soft: #A1A1AA;
+      --widget-tint: rgba(15, 17, 22, 0.26);
+      --widget-tint-hover: rgba(24, 26, 34, 0.38);
+      --widget-border: rgba(226, 192, 141, 0.15);
+      --widget-border-hover: rgba(226, 192, 141, 0.34);
     }
 
     * {
@@ -267,13 +267,36 @@
 
     /* Seamless Cutout PNG Portrait Edge & Bottom Feathering */
     .portrait-seamless-mask {
+      filter: url(#cutout-edge-clean);
       -webkit-mask-image:
-        radial-gradient(ellipse 84% 88% at 50% 42%, rgba(0, 0, 0, 1) 62%, rgba(0, 0, 0, 0) 100%),
-        linear-gradient(to bottom, rgba(0, 0, 0, 1) 72%, rgba(0, 0, 0, 0) 100%);
+        linear-gradient(to top,
+          rgba(0, 0, 0, 0) 0%,
+          rgba(0, 0, 0, 0.06) 8%,
+          rgba(0, 0, 0, 0.22) 17%,
+          rgba(0, 0, 0, 0.48) 27%,
+          rgba(0, 0, 0, 0.76) 38%,
+          rgba(0, 0, 0, 0.94) 49%,
+          rgba(0, 0, 0, 1) 58%),
+        linear-gradient(to right,
+          rgba(0, 0, 0, 0.82) 0%,
+          rgba(0, 0, 0, 1) 8%,
+          rgba(0, 0, 0, 1) 91%,
+          rgba(0, 0, 0, 0.78) 100%);
       -webkit-mask-composite: source-in;
       mask-image:
-        radial-gradient(ellipse 84% 88% at 50% 42%, rgba(0, 0, 0, 1) 62%, rgba(0, 0, 0, 0) 100%),
-        linear-gradient(to bottom, rgba(0, 0, 0, 1) 72%, rgba(0, 0, 0, 0) 100%);
+        linear-gradient(to top,
+          rgba(0, 0, 0, 0) 0%,
+          rgba(0, 0, 0, 0.06) 8%,
+          rgba(0, 0, 0, 0.22) 17%,
+          rgba(0, 0, 0, 0.48) 27%,
+          rgba(0, 0, 0, 0.76) 38%,
+          rgba(0, 0, 0, 0.94) 49%,
+          rgba(0, 0, 0, 1) 58%),
+        linear-gradient(to right,
+          rgba(0, 0, 0, 0.82) 0%,
+          rgba(0, 0, 0, 1) 8%,
+          rgba(0, 0, 0, 1) 91%,
+          rgba(0, 0, 0, 0.78) 100%);
       mask-composite: intersect;
     }
 
@@ -301,6 +324,15 @@
     /* 3D Interactive Flashcard Stage (Zero Box-Shadows) */
     .flashcard-perspective {
       perspective: 1500px;
+      aspect-ratio: var(--card-aspect, 4 / 5) !important;
+      width: min(88vw, calc(62vh * var(--card-ratio-num, 0.8))) !important;
+      height: auto !important;
+      max-width: 780px !important;
+      max-height: 62vh !important;
+      margin-inline: auto;
+      transition:
+        width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .flashcard-inner {
@@ -469,8 +501,8 @@
             </div>
 
             <p class="text-xs sm:text-sm text-slate-300/80 font-light leading-relaxed max-w-xl mx-auto lg:mx-0">
-              Bridging postgraduate artificial intelligence research and production mobile systems—building intelligent
-              tools, clean database pipelines, and visual experiences.
+              Approaching engineering with a sketchpad mindset—combining an M.Sc. in AI and 7 months of full-time app
+              and database work to craft creative, working solutions for real-world problems.
             </p>
 
             <!-- Resume Action Buttons (Static File Links — Zero Box-Shadows) -->
@@ -489,17 +521,17 @@
 
             <!-- Privacy-First Contact Portals (No Raw Phone Numbers or Email Addresses Shown) -->
             <div class="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-3">
-              <a href="tel:+918848584085"
-                class="seamless-widget font-display uppercase tracking-[0.24em] text-[10px] px-4 py-2 rounded-full text-slate-300 hover:text-sky-300 inline-flex items-center gap-1.5">
+              <button type="button" data-contact-type="phone"
+                class="contact-popup-trigger seamless-widget font-display uppercase tracking-[0.24em] text-[10px] px-4 py-2 rounded-full text-slate-300 hover:text-sky-300 inline-flex items-center gap-1.5 cursor-pointer">
                 <span>PHONE</span>
                 <span class="text-sky-400/70">↗</span>
-              </a>
+              </button>
 
-              <a href="mailto:harikrishnanr.2411@gmail.com"
-                class="seamless-widget font-display uppercase tracking-[0.24em] text-[10px] px-4 py-2 rounded-full text-slate-300 hover:text-sky-300 inline-flex items-center gap-1.5">
+              <button type="button" data-contact-type="email"
+                class="contact-popup-trigger seamless-widget font-display uppercase tracking-[0.24em] text-[10px] px-4 py-2 rounded-full text-slate-300 hover:text-sky-300 inline-flex items-center gap-1.5 cursor-pointer">
                 <span>EMAIL</span>
                 <span class="text-sky-400/70">↗</span>
-              </a>
+              </button>
 
               <a href="https://www.linkedin.com/in/harrykrishnanr" target="_blank" rel="noopener noreferrer"
                 class="seamless-widget font-display uppercase tracking-[0.24em] text-[10px] px-4 py-2 rounded-full text-slate-300 hover:text-sky-300 inline-flex items-center gap-1.5">
@@ -516,14 +548,32 @@
           </div>
 
           <!-- Right 5 Columns: Seamless Static Cutout Portrait Stage (No Upload Buttons) -->
-          <div class="lg:col-span-5 flex flex-col items-center lg:items-end">
-            <!-- Increased max-w values; aspect-[4/5] scales height proportionally -->
-            <div
-              class="relative w-full max-w-[340px] sm:max-w-[420px] lg:max-w-[460px] aspect-[10/11] flex items-end justify-center">
-              <!-- Soft Cyan Atmospheric Rim Light Behind Cutout -->
-              <div class="absolute inset-x-12 top-10 bottom-12 bg-sky-500/12 blur-3xl rounded-full pointer-events-none">
-              </div>
+          <!-- SVG Alpha-Only Edge Feather (0.75px halo cleanup; leaves face & shirt pixels 100% untouched) -->
+          <svg class="sr-only" width="0" height="0" aria-hidden="true">
+            <defs>
+              <filter id="cutout-edge-clean" x="-2%" y="-2%" width="104%" height="104%"
+                color-interpolation-filters="sRGB">
+                <!-- Trims 0.55px of dark halo fringe from the original black background -->
+                <feMorphology in="SourceAlpha" operator="erode" radius="0.55" result="erodedAlpha" />
+                <!-- Applies a micro 0.65px anti-alias feather strictly to the alpha edge -->
+                <feGaussianBlur in="erodedAlpha" stdDeviation="0.65" result="featheredAlpha" />
+                <!-- Clips the untouched original photo into the clean alpha mask -->
+                <feComposite in="SourceGraphic" in2="featheredAlpha" operator="in" />
+              </filter>
+            </defs>
+          </svg>
 
+          <div class="lg:col-span-5 flex flex-col items-center lg:items-end">
+            <div
+              class="relative w-full max-w-[440px] sm:max-w-[620px] lg:max-w-[660px] aspect-[10/11] flex items-end justify-center">
+
+              <!-- 1. Rich Midnight-Slate Backdrop Behind Head & Shoulders (prevents hair/shirt edge clash) -->
+              <div class="portrait-head-shield pointer-events-none"></div>
+
+              <!-- 2. Subtle Offset Deep-Slate Rim Glow (shifted left away from torso center) -->
+              <div class="portrait-offset-rim pointer-events-none"></div>
+
+              <!-- 3. Cutout Portrait with Extended Multi-Stop Feather & Micro Edge Cleanup -->
               <img id="portrait-image" src="portrait.png" alt="Harikrishnan R"
                 onerror="this.onerror=null; this.src=window.__FALLBACK_PORTRAIT__;"
                 class="relative z-10 w-full h-full object-contain object-bottom portrait-seamless-mask select-none" />
@@ -1226,17 +1276,19 @@
        8. CLEAN RESUME PREVIEW MODAL + SINGLE DOWNLOAD LINK (resume.png / resume.pdf)
        ======================================================================== -->
   <div id="resume-modal"
-    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-[#010509]/80 backdrop-blur-md"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-[#010509]/80 backdrop-blur-md"
     role="dialog" aria-modal="true" aria-label="Resume Preview">
     <div
-      class="seamless-widget rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden border border-sky-400/25">
-      <div class="px-5 py-3.5 border-b border-sky-400/15 flex items-center justify-between gap-3">
+      class="seamless-widget rounded-3xl max-w-4xl w-full h-[90vh] flex flex-col overflow-hidden border border-sky-400/25">
+
+      <!-- Top Header Bar -->
+      <div class="px-5 py-3.5 border-b border-sky-400/15 flex items-center justify-between gap-3 shrink-0">
         <span class="font-display uppercase tracking-[0.22em] text-[11px] text-sky-200">
           HARIKRISHNAN R — RESUME
         </span>
         <div class="flex items-center gap-2.5">
-          <!-- Static PDF Download Link: Drop "resume.pdf" into the project folder -->
-          <a href="resume.pdf" download="Harikrishnan_R_Resume.pdf"
+          <!-- Direct Download Link (Make sure your file is named resume.pdf in the same folder) -->
+          <a href="./resume.pdf" download="Harikrishnan_R_Resume.pdf"
             class="font-display uppercase tracking-[0.2em] text-[10px] font-normal px-4 py-2 rounded-full bg-sky-400/18 hover:bg-sky-400/28 text-sky-100 border border-sky-400/35 inline-block">
             DOWNLOAD RESUME
           </a>
@@ -1247,18 +1299,68 @@
         </div>
       </div>
 
-      <div class="p-4 sm:p-6 overflow-y-auto flex justify-center">
-        <!-- ==================================================================
-             STATIC RESUME IMAGE PLACEHOLDER:
-             Drop "resume.png" in the same folder as index.html.
-             ================================================================== -->
-        <img id="resume-document-preview" src="resume.png" alt="Harikrishnan R Resume"
-          onerror="this.onerror=null; this.src=window.__FALLBACK_RESUME__;"
-          class="w-full max-w-[680px] h-auto rounded-xl border border-sky-400/20" />
+      <!-- Native Unstretched PDF Preview Container -->
+      <div class="flex-1 w-full bg-[#060d15]/60 p-3 sm:p-5 overflow-hidden flex items-center justify-center">
+        <object data="./resume.pdf#toolbar=0&navpanes=0&view=FitH" type="application/pdf"
+          class="w-full max-w-[760px] h-full rounded-xl border border-sky-400/20 bg-white">
+
+          <!-- Clean Fallback if a mobile browser blocks inline PDF embedding -->
+          <div
+            class="w-full h-full flex flex-col items-center justify-center gap-4 p-6 text-center bg-[#030C14] text-slate-200">
+            <p class="font-display uppercase tracking-[0.2em] text-xs text-sky-200">
+              INLINE PDF PREVIEW UNAVAILABLE ON THIS BROWSER
+            </p>
+            <a href="./resume.pdf" target="_blank" rel="noopener noreferrer"
+              class="font-display uppercase tracking-[0.2em] text-[10px] px-5 py-2.5 rounded-full bg-sky-400/20 text-sky-100 border border-sky-400/35">
+              OPEN RESUME PDF ↗
+            </a>
+          </div>
+        </object>
+      </div>
+
+    </div>
+  </div>
+  <div id="contact-detail-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#010509]/75 backdrop-blur-md" role="dialog"
+    aria-modal="true" aria-labelledby="contact-modal-label">
+    <div id="contact-detail-card"
+      class="seamless-widget cyan-specular rounded-3xl max-w-md w-full p-6 sm:p-7 border border-sky-400/25 space-y-5 transform scale-95 opacity-0 transition-all duration-300">
+
+      <!-- Top Row: Label + Close -->
+      <div class="flex items-center justify-between gap-3">
+        <span id="contact-modal-label" class="font-display uppercase tracking-[0.24em] text-[10px] text-sky-300/90">
+          DIRECT CONTACT
+        </span>
+        <button id="close-contact-modal-btn" type="button"
+          class="font-display uppercase tracking-[0.2em] text-[10px] px-3 py-1.5 rounded-full seamless-subwidget text-slate-300 hover:text-sky-200 cursor-pointer">
+          CLOSE ✕
+        </button>
+      </div>
+
+      <!-- Detail Display Box -->
+      <div class="seamless-subwidget rounded-2xl p-4 sm:p-5 space-y-1.5">
+        <p id="contact-modal-caption" class="font-display uppercase tracking-[0.2em] text-[9px] text-slate-400">
+          MOBILE NUMBER
+        </p>
+        <p id="contact-modal-value"
+          class="font-display text-base sm:text-lg tracking-[0.12em] text-sky-100 break-all select-all">
+          +91 88485 84085
+        </p>
+      </div>
+
+      <!-- Action Buttons: Copy + Direct Redirect -->
+      <div class="flex items-center gap-3 pt-1">
+        <button id="copy-contact-value-btn" type="button"
+          class="flex-1 font-display uppercase tracking-[0.2em] text-[10px] py-2.5 px-4 rounded-full seamless-subwidget text-slate-200 hover:text-sky-200 cursor-pointer transition">
+          COPY TO CLIPBOARD
+        </button>
+        <a id="contact-modal-action-link" href="tel:+918848584085"
+          class="flex-1 text-center font-display uppercase tracking-[0.2em] text-[10px] py-2.5 px-4 rounded-full bg-sky-400/18 hover:bg-sky-400/28 text-sky-100 border border-sky-400/35 transition">
+          CALL NOW ↗
+        </a>
       </div>
     </div>
   </div>
-
   <!-- ========================================================================
        9. MINIMAL TOAST NOTIFICATION
        ======================================================================== -->
@@ -1710,7 +1812,101 @@
           }
         });
       }
+      // ======================================================================
+      // CONTACT DETAIL POP-UP CARD (PHONE / EMAIL)
+      // ======================================================================
+      const CONTACT_INFO = {
+        phone: {
+          label: 'DIRECT PHONE // INDIA',
+          caption: 'MOBILE & WHATSAPP',
+          value: '+91 88485 84085',
+          copyText: '+918848584085',
+          actionLabel: 'CALL NOW ↗',
+          href: 'tel:+918848584085',
+        },
+        email: {
+          label: 'DIRECT ELECTRONIC MAIL',
+          caption: 'PRIMARY INBOX',
+          value: 'harikrishnanr.2411@gmail.com',
+          copyText: 'harikrishnanr.2411@gmail.com',
+          actionLabel: 'OPEN MAIL ↗',
+          href: 'mailto:harikrishnanr.2411@gmail.com',
+        },
+      };
 
+      const contactModal = document.getElementById('contact-detail-modal');
+      const contactCard = document.getElementById('contact-detail-card');
+      const contactLabel = document.getElementById('contact-modal-label');
+      const contactCaption = document.getElementById('contact-modal-caption');
+      const contactValue = document.getElementById('contact-modal-value');
+      const contactActionLink = document.getElementById('contact-modal-action-link');
+      const copyContactBtn = document.getElementById('copy-contact-value-btn');
+      const closeContactBtn = document.getElementById('close-contact-modal-btn');
+
+      let activeCopyString = '';
+
+      function openContactPopup(type) {
+        const data = CONTACT_INFO[type];
+        if (!data || !contactModal) return;
+
+        contactLabel.textContent = data.label;
+        contactCaption.textContent = data.caption;
+        contactValue.textContent = data.value;
+        contactActionLink.textContent = data.actionLabel;
+        contactActionLink.href = data.href;
+        activeCopyString = data.copyText;
+        copyContactBtn.textContent = 'COPY TO CLIPBOARD';
+
+        contactModal.classList.remove('hidden');
+        contactModal.classList.add('flex');
+
+        requestAnimationFrame(() => {
+          contactCard.classList.remove('scale-95', 'opacity-0');
+          contactCard.classList.add('scale-100', 'opacity-100');
+        });
+      }
+
+      function closeContactPopup() {
+        if (!contactModal) return;
+        contactCard.classList.remove('scale-100', 'opacity-100');
+        contactCard.classList.add('scale-95', 'opacity-0');
+        setTimeout(() => {
+          contactModal.classList.add('hidden');
+          contactModal.classList.remove('flex');
+        }, 220);
+      }
+
+      document.querySelectorAll('.contact-popup-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openContactPopup(btn.getAttribute('data-contact-type'));
+        });
+      });
+
+      if (copyContactBtn) {
+        copyContactBtn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(activeCopyString);
+            copyContactBtn.textContent = 'COPIED ✓';
+            setTimeout(() => {
+              copyContactBtn.textContent = 'COPY TO CLIPBOARD';
+            }, 1800);
+          } catch (_) {
+            copyContactBtn.textContent = 'SELECT & COPY ABOVE';
+          }
+        });
+      }
+
+      if (closeContactBtn) closeContactBtn.addEventListener('click', closeContactPopup);
+      if (contactModal) {
+        contactModal.addEventListener('click', (e) => {
+          if (e.target === contactModal) closeContactPopup();
+        });
+      }
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && contactModal && !contactModal.classList.contains('hidden')) {
+          closeContactPopup();
+        }
+      });
       /* ----------------------------------------------------------------------
          4. UPDATE Z-DEPTH CHAMBERS & ATMOSPHERIC MIST TRANSITIONS
          ---------------------------------------------------------------------- */
@@ -1951,6 +2147,7 @@
               medium: 'Autodesk SketchBook · Digital Linework',
               notes: 'Single-stroke rhythmic figure and flow study exploring proportion, negative space balance, and soft cyan-slate shading.',
               src: 'sketchbook-1.png',
+              aspectRatio: '16/9',
               fallbackSrc: createCuratedCardFallback('sketchbook', 'Contour & Gesture Study I', 'sketchbook-1.png'),
             },
             {
