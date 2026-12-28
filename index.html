@@ -3317,10 +3317,10 @@
               </button>
 
               <!-- Direct Download Link: Place "resume.pdf" in the same folder as index.html -->
-              <a id="get-resume" href="resume.pdf" download="Harikrishnan_R_Resume.pdf"
-                class="seamless-widget cyan-specular font-display uppercase tracking-[0.22em] text-[11px] font-normal px-6 py-3 rounded-full text-slate-200 hover:text-sky-200 inline-block">
-                DOWNLOAD RESUME
-              </a>
+              <button type="button" data-scene-target="3"
+  class="seamless-widget cyan-specular font-display uppercase tracking-[0.22em] text-[11px] font-normal px-6 py-3 rounded-full text-slate-200 hover:text-sky-200 inline-block transition cursor-pointer">
+  EXPLORE PROJECTS ↗
+</button>
             </div>
 
             <!-- Privacy-First Contact Portals (No Raw Phone Numbers or Email Addresses Shown) -->
@@ -5746,7 +5746,7 @@
       const pdf = document.getElementById('resume-document');
       const resumeUrl = fileNames.resume || window.bundledResume?.pdf || 'resume.pdf';
       const sheetUrl = fileNames.resumePreview || (!fileNames.resume && window.bundledResume?.preview);
-      document.querySelectorAll('#get-resume,#resume-modal a').forEach(a => a.href = resumeUrl);
+      document.querySelectorAll('#resume-modal a').forEach(a=>a.href=resumeUrl);
       function previewPDF() {
         sheet.hidden = true;
         pdf.hidden = false;
