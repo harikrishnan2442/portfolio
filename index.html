@@ -8,6 +8,26 @@
     // Example: voiceguard: 'images/voiceguard.webp'
     // Leave any entry blank to show only text and links in its project dialog.
     window.portfolioFiles = {
+      // Gallery — list filenames inside images/art/ here. No dimensions needed.
+      // Optional: switch to true after generating images/art/thumbs/*.webp.
+      artThumbnails: false,
+      drawings: [
+        "drawing1.jpeg",
+        "drawing2.png",
+        "drawing3.png",
+        "drawing4.png",
+        "drawing5.png",
+        "drawing6.png",
+        "drawing7.png",
+        "drawing8.png",
+        "drawing9.png",
+        "drawing10.png",
+        "drawing11.png",
+        "drawing12.png",
+        "drawing13.png",
+        "drawing14.png",
+        "drawing15.png"
+      ],
       projectImages: {
         acstate: '',
         voiceguard: 'images/voiceguard.png',
@@ -32,7 +52,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HARIKRISHNAN R — AI Engineer | App Developer | Creator</title>
+<link rel="icon"
+      type="image/png"
+      href="./favicon.png">
 
+<link rel="apple-touch-icon"
+      href="./favicon.png">
   <meta name="description"
     content="Harikrishnan R, AI engineer and app developer in Kerala. Explore reinforcement learning research, speech forensics, computer vision, Flutter apps and Three.js projects.">
   <meta name="theme-color" content="#010509">
@@ -3205,6 +3230,304 @@
       scrollbar-color: #6196b4 #081725
     }
   </style>
+  <style>
+    #scene-4 .z-scene-inner {max-width:128rem;overflow-anchor:none}
+    #scene-4 {padding-inline:clamp(1rem,3.2vw,4rem)}
+    #art-heading {font-size:clamp(10px,1.5vw,12px)}
+    @media(max-width:1100px) {
+      #scene-4 {padding-right:48px}
+    }
+    @media(max-width:639px) {
+      #scene-4 {padding-inline:8px 31px}
+    }
+    @media(max-width:840px) {
+      header nav {gap:clamp(2px,1vw,7px)!important}
+      header .pipe-nav-btn {letter-spacing:.035em}
+    }
+    @media(max-width:370px) {
+      header nav > span {display:none}
+    }
+    #art-grid {position:relative;column-gap:clamp(8px,1.12vw,18px);--columns:2}
+    @media(max-width:339px){#art-grid{--columns:1}}
+    @media(min-width:640px){#art-grid{--columns:3}}
+    @media(min-width:940px){#art-grid{--columns:4}}
+    @media(min-width:1220px){#art-grid{--columns:5}}
+    @media(min-width:1480px){#art-grid{--columns:6}}
+    @media(min-width:1740px){#art-grid{--columns:7}}
+    @media(min-width:1980px){#art-grid{--columns:8}}
+    #art-grid .art {
+      appearance:none;position:absolute;top:0;left:0;display:block;cursor:zoom-in;
+      border-radius:clamp(9px,1vw,16px);transition:filter .2s;
+    }
+    #art-grid .art :is(img,canvas) {width:100%;height:auto;display:block;border-radius:inherit;pointer-events:none}
+    #art-grid .art {contain:layout paint}
+    #art-grid[aria-busy="true"] {min-height: max(90px, calc(100dvh - 15rem))}
+    #scene-4 {will-change:opacity,transform;filter:none}
+    #scene-4 .z-scene-inner {position:relative}
+    #art-notice.drawing {
+      position:absolute;top:100%;left:50%;transform:translateX(-50%);
+      margin:3px 0 0;width:84px;height:12px;font-size:0;pointer-events:none;
+    }
+    #art-notice.drawing::before,#art-notice.drawing::after {
+      content:"";position:absolute;top:50%;left:0;right:0;height:1px;
+      background:linear-gradient(90deg,transparent,#7dd3fc55,transparent);
+    }
+    #art-notice.drawing::after {
+      width:32px;right:auto;background:linear-gradient(90deg,transparent,#baebff);
+      transform:translateX(26px);
+    }
+    @keyframes sketch-stroke {
+      0% {transform:translateX(0) scaleX(.12);opacity:.1}
+      42% {transform:translateX(24px) scaleX(1);opacity:1}
+      100% {transform:translateX(52px) scaleX(.15);opacity:0}
+    }
+    @media(prefers-reduced-motion:no-preference) {
+      #scene-4.is-interactive #art-notice.drawing::after {animation:sketch-stroke 1.25s ease-in-out infinite}
+      #art-grid .art {animation:ink-in .24s ease-out}
+    }
+    @keyframes ink-in {from {opacity:0} to {opacity:1}}
+    @media(hover:hover){#art-grid .art:hover{filter:brightness(1.065)}}
+    #art-grid .art img, #art-preview {user-select:none;-webkit-user-drag:none}
+    #art-notice {margin:1rem auto;text-align:center;color:#bad9ec;font-size:14px}
+    #art-viewer {
+      background:transparent;border:0;padding:0;margin:auto;
+      width:100%;height:100%;height:100dvh;max-width:none;max-height:none;
+    }
+    #art-viewer[open] {display:grid;place-items:center;overflow:hidden}
+    #art-viewer::backdrop {background:rgba(1,4,9,.965)}
+    #art-preview {
+      display:block;max-width:calc(100vw - 152px);max-height:calc(100vh - 48px);
+      max-height:calc(100dvh - 48px);object-fit:contain;border-radius:5px;
+    }
+    #art-viewer button {
+      position:absolute;width:44px;height:44px;border-radius:50%;cursor:pointer;color:#d2eeff;
+      border:1px solid rgba(125,211,252,.18);background:#071320;
+    }
+    #art-viewer button:hover {background:#112b40}
+    #art-viewer button::before, #art-close::after {
+      content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;
+      border:solid currentColor;border-width:1.5px 1.5px 0 0;
+      transform:translate(-65%,-50%) rotate(45deg);
+    }
+    #art-previous {left:16px;top:calc(50% - 22px)}
+    #art-previous::before {transform:translate(-35%,-50%) rotate(-135deg)}
+    #art-next {right:16px;top:calc(50% - 22px)}
+    #art-close {top:max(14px,env(safe-area-inset-top));right:16px}
+    #art-close::before,#art-close::after {
+      width:17px;height:1.5px;background:currentColor;border:0;
+      transform:translate(-50%,-50%) rotate(45deg);
+    }
+    #art-close::after {transform:translate(-50%,-50%) rotate(-45deg)}
+    @media(max-width:700px) and (orientation:portrait) {
+      #art-preview{max-width:calc(100vw - 20px);max-height:calc(100vh - 164px);max-height:calc(100dvh - 164px)}
+      #art-previous,#art-next{top:auto;bottom:max(14px,env(safe-area-inset-bottom))}
+      #art-previous{left:calc(50% - 58px)}
+      #art-next{right:calc(50% - 58px)}
+    }
+  </style>
+  <style id="responsive-portfolio">
+    /* Narrow windows and touch tablets. Keep the desktop depth layout intact. */
+    @media (max-width:1023px), (max-width:1366px) and (hover:none) and (pointer:coarse) {
+      html {
+        --bar: calc(52px + env(safe-area-inset-top, 0px));
+        --edge: clamp(14px, 4vw, 40px);
+        --screen: 100vh;
+        scroll-padding-top: var(--bar);
+        -webkit-text-size-adjust: 100%;
+      }
+      @supports (height:100svh) { html { --screen:100svh } }
+      body > header.fixed {
+        top:0; padding:env(safe-area-inset-top,0px) var(--edge) 0;
+        min-height:var(--bar);
+        background:linear-gradient(#030b16 40%,rgba(3,11,22,.93) 85%,transparent);
+      }
+      body > header > div { min-height:calc(var(--bar) - env(safe-area-inset-top,0px)) }
+      body > aside[aria-label="Z-axis depth indicators"], #cyan-mist-veil { display:none }
+      body > header.fixed nav { gap:clamp(4px,1vw,14px)!important; overflow:visible }
+      body > header.fixed nav .pipe-nav-btn {
+        min-height:44px; letter-spacing:.09em; font-size:11px;
+      }
+
+      /* Real document height allows native panning, focus and keyboard scrolling. */
+      #z-stage {
+        position:relative; inset:auto; width:100%; height:auto;
+        padding-top:var(--bar); pointer-events:auto; overflow-anchor:none;
+      }
+      #z-stage .z-scene {
+        position:relative; inset:auto; height:auto; visibility:visible;
+        opacity:1; transform:none; filter:none; will-change:auto;
+        display:block; pointer-events:auto; padding:clamp(24px,5vw,56px) var(--edge);
+        overflow-wrap:anywhere;
+      }
+      #z-stage .z-scene-inner { margin-inline:auto; max-height:none; overflow:visible; padding:0 }
+      #z-stage #scene-0, #z-stage #scene-5 {
+        display:flex; min-height:calc(var(--screen) - var(--bar));
+      }
+      #z-stage #scene-5 {
+        min-height:calc(100dvh - var(--bar));
+        padding-bottom:max(2rem,env(safe-area-inset-bottom));
+      }
+      #scene-5 .z-scene-inner { max-width:42rem }
+      #z-stage .section-watermark { font-size:clamp(28px,9vw,60px); letter-spacing:.24em }
+      #z-stage .section-watermark + * { text-wrap:balance; line-height:1.55 }
+      #z-stage :is(button,a,input,textarea) { scroll-margin-block:12px }
+      #z-stage .grid > *, #z-stage .flex > * { min-width:0 }
+      #scene-0 .grid { grid-template-columns:minmax(0,1fr); gap:1.25rem }
+      #scene-0 .grid > div { grid-column:auto }
+      #scene-0 .grid > div:first-child { text-align:center }
+      #scene-0 .grid > div:first-child > * + * { margin-top:1rem }
+      #scene-0 .grid > div:first-child > p {
+        font-size:clamp(14px,1.7vw,16px); line-height:1.65; margin-inline:auto;
+      }
+      #scene-0 h1 { font-size:clamp(19px,6.7vw,36px); letter-spacing:.21em; line-height:1.22 }
+      #scene-0 h1 + p { font-size:clamp(9px,2.48vw,12px); letter-spacing:.11em; text-wrap:balance }
+      #scene-0 .grid > div:last-child { align-items:center }
+      #scene-0 .grid > div:last-child > div { width:min(73vw,calc(var(--screen)*.34),320px) }
+      #scene-0 .grid > div:first-child > .flex, #question-form > .flex > div {
+        display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;
+        padding:0; max-width:30rem; margin-inline:auto;
+      }
+      #scene-0 .grid > div:first-child > .flex > *, #question-form > .flex a {
+        display:flex; justify-content:center; align-items:center; gap:4px;
+        min-height:44px; padding:6px 4px; text-align:center; font-size:10px; letter-spacing:.09em;
+      }
+      #scene-0 .grid > div:first-child > .flex:last-child, #question-form > .flex > div {
+        grid-template-columns:repeat(4,minmax(0,1fr));
+      }
+      .about-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+      .skill-explorer .choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) }
+      .choices button, #work-filters button {
+        font-size:clamp(13px,1.52vw,14px); padding:7px 9px; min-height:44px;
+      }
+      #skill-story .case-link { min-height:44px; display:inline-flex; align-items:center }
+      #z-stage #scene-2 { padding-inline:0 }
+      #scene-2:not(.is-spiral) .journey-steps { padding-inline:var(--edge) }
+      #z-stage #scene-2.is-spiral {
+        --panel:calc(var(--screen) - var(--bar));
+        padding:0; height:calc(var(--panel) + var(--flight,0px));
+      }
+      #z-stage #scene-2.is-spiral .z-scene-inner {
+        position:sticky; top:var(--bar); height:var(--panel);
+        display:flex; flex-direction:column; justify-content:center;
+      }
+      #scene-2.is-spiral .z-scene-inner > * { flex-shrink:0 }
+      #scene-2.is-spiral .journey-stage { height:min(44rem,calc(var(--panel) - 10rem)); overflow:hidden }
+      #scene-2.is-spiral .journey-rail button { min-height:48px }
+      #scene-2.is-spiral .journey-rail button:nth-child(4),
+      #scene-2.is-spiral .journey-rail button:nth-child(5) { flex-grow:1.38 }
+      #scene-3 .project-card > span:first-child { gap:8px; line-height:1.55 }
+      #scene-3 .project-card > span:first-child > span:last-child { flex-shrink:0 }
+      #z-stage #scene-4 { padding-inline:max(10px,2.5vw) }
+      #art-grid[aria-busy="true"], #art-grid:empty { min-height:max(100px,calc(var(--screen) - 15rem)) }
+      #art-grid:empty[aria-busy="false"] { min-height:100px }
+      #question-form :is(input,textarea) { min-width:0; font-size:16px; min-height:46px }
+      #question-form > .flex { display:grid; grid-template-columns:minmax(0,1fr) }
+      #question-form > .flex > div { width:100%; max-width:none }
+      #question-form button { min-height:46px }
+      #toast-banner { max-width:92vw; right:4vw; text-align:center; bottom:max(1rem,env(safe-area-inset-bottom)) }
+
+      /* Let long details scroll inside the viewer with their controls in reach. */
+      body dialog[open]:not(#art-viewer) {
+        --space:clamp(8px,2vw,20px);
+        padding:max(var(--space),env(safe-area-inset-top)) max(var(--space),env(safe-area-inset-right))
+                max(var(--space),env(safe-area-inset-bottom)) max(var(--space),env(safe-area-inset-left));
+        align-items:flex-start;
+      }
+      dialog[open] > div { min-width:0; overflow-wrap:anywhere }
+      #resume-modal > div, #project-dialog > div, #study-dialog .study-frame {
+        min-height:0; max-height:100%;
+      }
+      #resume-modal > div { height:100% }
+      #resume-modal > div > div:last-child, #study-page, #project-body { min-height:0; overflow-y:auto }
+      #resume-modal > div > div:last-child { padding:6px; overflow:hidden }
+      #resume-modal > div > div:first-child, #project-dialog > div > div:first-child, .study-toolbar {
+        padding:.5rem .85rem; gap:.5rem;
+      }
+      #resume-modal a, dialog [data-close], #close-resume-modal-btn, #close-contact-modal-btn,
+      #contact-detail-card > div:last-child > *, #today, #days, #project-body .report-link {
+        min-height:44px;
+      }
+      #resume-modal a, #contact-modal-action-link { display:flex; align-items:center; justify-content:center }
+      #orbit-dialog [data-close], #close-contact-modal-btn { flex-shrink:0 }
+      #orbit-dialog > div, #contact-detail-card { padding:clamp(14px,4vw,26px); max-height:100%; overflow-y:auto }
+      #contact-modal-value { font-size:clamp(14px,3.8vw,17px); letter-spacing:.04em; word-break:normal }
+      #project-body a:not(.report-link), #orbit-btn { display:inline-flex; align-items:center; min-height:44px }
+      #study-page table { overflow-wrap:anywhere }
+      #art-close { right:max(12px,env(safe-area-inset-right)) }
+    }
+    @media (min-width:600px) and (max-width:1023px) and (orientation:landscape),
+           (min-width:1024px) and (max-width:1366px) and (hover:none) and (pointer:coarse) {
+      #scene-0 .grid { grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:2vw }
+      #scene-0 .grid > div:first-child { text-align:left }
+      #scene-0 .grid > div:first-child > :is(.flex,p) { margin-left:0 }
+      #scene-0 h1 { font-size:clamp(26px,3.65vw,42px) }
+      #scene-0 h1 + p { font-size:clamp(10px,1.32vw,12px) }
+      #scene-0 .grid > div:last-child > div { width:min(100%,calc(var(--screen)*.73),440px) }
+      #work-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+    }
+    /* Portrait tablets have room for the original typography and a larger photo. */
+    @media (min-width:600px) and (max-width:1023px) and (orientation:portrait),
+           (min-width:1024px) and (max-width:1366px) and (orientation:portrait) and (hover:none) and (pointer:coarse) {
+      #scene-0 .grid { grid-template-columns:minmax(0,1fr); gap:2rem }
+      #scene-0 .grid > div:first-child { text-align:center }
+      #scene-0 .grid > div:first-child > :is(.flex,p) { margin-inline:auto }
+      #scene-0 .grid > div:first-child > * + * { margin-top:1.25rem }
+      #scene-0 .grid > div:last-child > div { width:min(62vw,calc(var(--screen)*.41),480px) }
+      #scene-0 h1 { font-size:clamp(32px,5.4vw,44px); letter-spacing:.28em }
+      #scene-0 h1 + p { font-size:12px; letter-spacing:.2em }
+      #scene-0 .grid > div:first-child > .flex > * { font-size:11px; letter-spacing:.15em }
+    }
+    @media (min-width:600px) and (max-width:727px) and (orientation:landscape) {
+      #scene-0 .grid > div:first-child > .flex:last-child > * { font-size:9px; letter-spacing:.02em; gap:2px }
+    }
+    @media (max-width:839px) {
+      body > header.fixed > div > button, body > header.fixed nav > span { display:none }
+      body > header.fixed nav { min-width:0; width:100%; max-width:39rem; margin:auto; justify-content:space-between; gap:0!important }
+      body > header.fixed nav .pipe-nav-btn { flex-grow:1; font-size:clamp(10px,2.55vw,12px); letter-spacing:.035em }
+      .about-grid { grid-template-columns:minmax(0,1fr) }
+      .skill-explorer { border:0; border-top:1px solid #7dd3fc29; padding:1.25rem 0 0 }
+    }
+    @media (min-width:535px) and (max-width:839px) {
+      .skill-explorer .choices { grid-template-columns:repeat(3,minmax(0,1fr)) }
+    }
+    @media (max-width:719px) {
+      #work-filters { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px }
+      #work-filters button:first-child { grid-column:1/-1 }
+      #work-filters button { padding-inline:4px }
+      #scene-5 .z-scene-inner > div:last-child, .about-grid { padding:clamp(14px,4vw,22px) }
+      #scene-5 .section-watermark + p { font-size:10px; letter-spacing:.13em }
+      #resume-modal > div > div:first-child > span { display:none }
+      #resume-modal > div > div:first-child > div { width:100%; justify-content:space-between }
+      #resume-modal > div > div:first-child :is(a,button) { padding:6px 12px; letter-spacing:.08em }
+      #contact-detail-card > div:last-child { flex-direction:column; align-items:stretch; gap:8px }
+      #project-body { padding:1rem }
+      #project-dialog [data-close] { padding-inline:10px; letter-spacing:.08em }
+      #project-category { font-size:10px; letter-spacing:.1em }
+    }
+    @media (max-width:475px) {
+      #z-stage .section-watermark + * { font-size:10px; letter-spacing:.15em }
+      #z-stage #art-heading { letter-spacing:.1em }
+      #scene-3 .z-scene-inner > div:last-child > div:first-child > span { display:none }
+      #scene-3 .project-card { padding:1rem }
+      #work-grid { gap:12px }
+      #question-form > .flex > div { grid-template-columns:repeat(2,minmax(0,1fr)) }
+      #scene-0 .grid > div:first-child > .flex:last-child > * { letter-spacing:.04em; font-size:9.5px; gap:2px }
+    }
+    @media (max-width:369px) {
+      html { --bar:calc(88px + env(safe-area-inset-top,0px)) }
+      body > header.fixed nav { padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) }
+      body > header.fixed nav .pipe-nav-btn { font-size:11px; letter-spacing:.08em }
+      #scene-0 .grid > div:first-child > .flex:last-child { grid-template-columns:repeat(2,minmax(0,1fr)) }
+      #scene-0 .grid > div:first-child > .flex > * { letter-spacing:.04em }
+      #work-filters button { font-size:12px }
+      #work-filters button span { margin-left:.05rem }
+      #contact-detail-card > div:nth-child(2) { padding:.65rem }
+    }
+    @media (max-width:319px) {
+      .skill-explorer .choices,
+      #work-filters, #scene-0 .grid > div:first-child > .flex:nth-child(3) { grid-template-columns:minmax(0,1fr) }
+    }
+  </style>
 </head>
 
 <body class="selection:bg-cyan-400/20 selection:text-cyan-100">
@@ -3240,6 +3563,9 @@
         <button type="button" data-scene-target="3"
           class="pipe-nav-btn uppercase cursor-pointer shrink-0">PROJECTS</button>
         <span class="text-cyan-400/25 select-none">|</span>
+        <button type="button" data-scene-target="4"
+          class="pipe-nav-btn uppercase cursor-pointer shrink-0">GALLERY</button>
+        <span class="text-cyan-400/25 select-none">|</span>
         <button type="button" data-scene-target="5"
           class="pipe-nav-btn uppercase cursor-pointer shrink-0">CONTACT</button>
       </nav>
@@ -3264,6 +3590,10 @@
       <span class="depth-dot"></span>
     </button>
     <button type="button" data-scene-target="3" aria-label="Projects and Certificates Chamber"
+      class="depth-dot-btn p-1.5 cursor-pointer flex items-center justify-center">
+      <span class="depth-dot"></span>
+    </button>
+    <button type="button" data-scene-target="4" aria-label="Digital art gallery"
       class="depth-dot-btn p-1.5 cursor-pointer flex items-center justify-center">
       <span class="depth-dot"></span>
     </button>
@@ -4053,6 +4383,19 @@
       </div>
     </section>
 
+    <!-- Gallery shares the document's native scroll track with the other scenes. -->
+    <section id="scene-4" class="z-scene" aria-labelledby="art-heading">
+      <div class="z-scene-inner space-y-5">
+        <div class="relative flex flex-col items-center justify-center text-center py-2">
+          <span class="section-watermark text-4xl sm:text-6xl" aria-hidden="true">GALLERY</span>
+          <h2 id="art-heading" class="relative z-10 -mt-5 sm:-mt-7 font-display uppercase text-xs tracking-[0.26em] text-sky-200/90">
+            Digital Art &nbsp;|&nbsp; Autodesk SketchBook</h2>
+          <p id="art-notice" role="status" hidden></p>
+        </div>
+        <div id="art-grid"></div>
+      </div>
+    </section>
+
     <!-- ----------------------------------------------------------------------
          CHAMBER 5: CONTACT (OPEN QUESTION FORM + PRIVACY PORTALS)
          ---------------------------------------------------------------------- -->
@@ -4133,6 +4476,13 @@
     </section>
 
   </main>
+
+  <dialog id="art-viewer" aria-label="Artwork preview">
+    <img id="art-preview" alt="" draggable="false">
+    <button id="art-close" type="button" autofocus aria-label="Close preview"></button>
+    <button id="art-previous" type="button" aria-label="Previous drawing"></button>
+    <button id="art-next" type="button" aria-label="Next drawing"></button>
+  </dialog>
 
   <!-- ========================================================================
        7. 3D INTERACTIVE FLASHCARD DECK OVERLAY (ZERO UPLOAD BUTTONS)
@@ -5235,11 +5585,12 @@
           if (!frame) {previous = performance.now(); frame = requestAnimationFrame(tick)}
         }
 
-        function layout() {
-          const maybe = !motion.matches && innerHeight >= 580 && innerWidth >= 310;
+        function layout(compact = false) {
+          const maybe = !motion.matches && (compact || innerHeight >= 580) && innerWidth >= 310;
           section.classList.toggle('is-spiral', maybe);
           const maxH = Math.max(...cards.map(c => c.offsetHeight));
-          enabled = maybe && stage.clientHeight >= maxH + 30 &&
+          const panelHeight = compact ? section.firstElementChild.clientHeight : innerHeight;
+          enabled = maybe && (!compact || panelHeight >= 520) && stage.clientHeight >= maxH + 30 &&
             section.firstElementChild.scrollHeight <= section.firstElementChild.clientHeight + 1;
           section.classList.toggle('is-spiral', enabled);
           if (!enabled) {
@@ -5268,7 +5619,7 @@
           list.style.perspective = (small ? w * 1.48 : w * 1.1) + 'px';
           nodes.forEach((node, i) => node.position.set(Math.sin(step * i) * radius, -i * pitch, Math.cos(step * i) * radius));
           if (visible) render();
-          return last * Math.round(clamp(innerHeight * .42, 255, 375));
+          return last * Math.round(clamp(panelHeight * .42, 255, 375));
         }
         function dispose() {
           stop(); controller.abort(); spiral.clear();
@@ -5289,6 +5640,7 @@
         {id: 1, slug: 'about', targetZ: 205},
         {id: 2, slug: 'journey', targetZ: 365},
         {id: 3, slug: 'projects', targetZ: 675},
+        {id: 4, slug: 'gallery', targetZ: 845},
         {id: 5, slug: 'contact', targetZ: 1020}
       ];
       const sceneElements = SCENES.map((s) => document.getElementById(`scene-${s.id}`));
@@ -5296,10 +5648,212 @@
       const allPipeNavBtns = document.querySelectorAll('.pipe-nav-btn');
       const dotButtons = document.querySelectorAll('.depth-dot-btn');
 
+      function createGallery() {
+        const $ = id => document.getElementById(id);
+        const gallery = $('art-grid'), viewer = $('art-viewer'), preview = $('art-preview');
+        const files = [...new Set(window.portfolioFiles.drawings.filter(name => name && name.trim()))];
+        const items = [];
+        const notice = $('art-notice');
+        const useThumbs = window.portfolioFiles.artThumbnails === true;
+        const saver = !!navigator.connection?.saveData;
+        const limit = saver || navigator.deviceMemory <= 2 ? 1 : 2;
+        let current = 0, next = 0, inFlight = 0, demand = 0;
+        let frame = 0, stopped = false, lastWidth = 0, columns = 0, gap = 0;
+        const incoming = [];
+        const active = new Set();
+
+        function layout(force = false) {
+          const width = gallery.clientWidth;
+          const style = getComputedStyle(gallery);
+          const count = Number(style.getPropertyValue('--columns'));
+          const spacing = parseFloat(style.columnGap);
+          if (!width || (!force && lastWidth === width && count === columns && gap === spacing)) return;
+          lastWidth = width;
+          columns = count;
+          gap = spacing;
+          const n = Math.max(1, Math.min(count, files.length));
+          const tileWidth = Math.min(620, (width - gap*(n-1))/n);
+          const inset = (width - (tileWidth*n + gap*(n-1)))/2;
+          const heights = Array(n).fill(0);
+          for (const {button, ratio} of items) {
+            const col = heights.indexOf(Math.min(...heights));
+            button.style.width = tileWidth+'px';
+            button.style.transform = 'translate('+(inset+col*(tileWidth+gap))+'px,'+heights[col]+'px)';
+            heights[col] += tileWidth * ratio + gap;
+          }
+          gallery.style.height = Math.max(0, Math.max(...heights)-gap)+'px';
+        }
+
+        function load(url) {
+          return new Promise(resolve => {
+            const img = new Image();
+            img.decoding = 'async';
+            img.fetchPriority = destination === 4 ? 'auto' : 'low';
+            img.draggable = false;
+            const cancel = () => finish(false);
+            const timer = setTimeout(cancel, 20000);
+            active.add(cancel);
+            function finish(ok) {
+              if (!active.delete(cancel)) return;
+              clearTimeout(timer);
+              img.onload = img.onerror = null;
+              if (!ok) img.removeAttribute('src');
+              resolve(ok ? img : null);
+            }
+            img.onerror = cancel;
+            img.onload = async () => {
+              try { await img.decode?.(); } catch { /* Some browsers already decoded it. */ }
+              finish(img.naturalWidth > 0 && img.naturalHeight > 0);
+            };
+            img.src = url;
+          });
+        }
+
+        // Small local previews are optional. With only originals, keep a bounded
+        // bitmap in the grid instead of rendering a large decoded PNG per card.
+        async function prepare(file, order) {
+          const path = './images/art/' + encodeURIComponent(file);
+          const alt = file.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ');
+          let img = useThumbs ? await load('./images/art/thumbs/' + encodeURIComponent(file) + '.webp') : null;
+          if (!img && !stopped) img = await load(path);
+          if (!img || stopped) return;
+          const w = img.naturalWidth, h = img.naturalHeight;
+          const scale = Math.min(1, 720/w, 1280/h);
+          let surface = img;
+          if (scale < .95 && window.createImageBitmap) {
+            let bitmap;
+            try {
+              const width = Math.max(1,Math.round(w * scale));
+              const height = Math.max(1,Math.round(h * scale));
+              bitmap = await createImageBitmap(img, {
+                resizeWidth:width, resizeHeight:height, resizeQuality:'medium'
+              });
+              if (stopped) return;
+              const canvas = document.createElement('canvas');
+              canvas.width = width;
+              canvas.height = height;
+              canvas.getContext('2d').drawImage(bitmap,0,0,width,height);
+              surface = canvas;
+            } catch { /* The original image remains usable without bitmap resizing. */ }
+            finally { bitmap?.close(); }
+          }
+          surface.setAttribute('aria-hidden','true');
+          surface.style.aspectRatio = w + ' / ' + h;
+          incoming.push({path,alt,order,ratio:h/w,surface});
+        }
+
+        function add(item) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'art';
+          button.setAttribute('aria-label','View drawing: ' + item.alt);
+          button.append(item.surface);
+          button.addEventListener('click', () => {
+            display(items.indexOf(item));
+            viewer.showModal();
+          });
+          item.button = button;
+          // Respect file order before entry. Once visible, never shuffle existing cards.
+          const before = destination < 4 && !viewer.open && weights[4] === 0
+            ? items.findIndex(entry => entry.order > item.order) : -1;
+          if (before < 0) {
+            items.push(item);
+            gallery.append(button);
+          } else {
+            gallery.insertBefore(button,items[before].button);
+            items.splice(before,0,item);
+          }
+        }
+
+        function queue() {
+          if (!frame && !stopped) frame = requestAnimationFrame(flush);
+        }
+        function flush() {
+          frame = 0;
+          if (stopped) return;
+          if (incoming.length) {
+            incoming.sort((a,b) => a.order-b.order).splice(0).forEach(add);
+            layout(true);
+            updateControls();
+          }
+          while (next < demand && inFlight < limit && !document.hidden) {
+            const order = next++;
+            inFlight++;
+            prepare(files[order],order).catch(() => {}).finally(() => {
+              inFlight--;
+              queue();
+            });
+          }
+          const pending = inFlight > 0 || next < demand;
+          gallery.setAttribute('aria-busy',String(pending));
+          notice.hidden = !pending && items.length > 0;
+          notice.classList.toggle('drawing',pending);
+          const text = pending ? 'Loading artwork…' : items.length ? '' :
+            files.length ? 'Unable to load the drawings.' : 'No drawings yet.';
+          if (notice.textContent !== text) notice.textContent = text;
+        }
+        function warm(stage) {
+          // Prefetch only the first rows during Journey. Skip speculative loads
+          // for data saver. A direct visit to Contact need not download any art.
+          const count = stage === 4 ? files.length : stage === 3 && !saver
+            ? Math.min(files.length, Math.max(6,columns * 3))
+            : stage === 2 && !saver ? Math.min(files.length, Math.max(2,columns)) : 0;
+          if (demand === count) return;
+          demand = count;
+          if (count || inFlight || gallery.getAttribute('aria-busy') === 'true') queue();
+        }
+        function resume() { if (!document.hidden && next < demand) queue(); }
+        document.addEventListener('visibilitychange',resume);
+        function dispose() {
+          stopped = true;
+          cancelAnimationFrame(frame);
+          for (const cancel of active) cancel();
+          document.removeEventListener('visibilitychange',resume);
+        }
+        if (!files.length) queue();
+        function updateControls() {
+          $('art-previous').hidden = current === 0;
+          $('art-next').hidden = current >= items.length-1;
+        }
+        function display(index) {
+          if (!items[index]) return;
+          current = index;
+          preview.alt = items[index].alt;
+          preview.decoding = 'async';
+          preview.src = items[index].path;
+          updateControls();
+        }
+        function move(step) {
+          if (viewer.open) display(current + step);
+        }
+        $('art-previous').onclick = () => move(-1);
+        $('art-next').onclick = () => move(1);
+        $('art-close').onclick = () => viewer.close();
+        viewer.addEventListener('keydown', event => {
+          if (event.key === 'ArrowRight') move(1);
+          if (event.key === 'ArrowLeft') move(-1);
+        });
+        viewer.addEventListener('close', () => preview.removeAttribute('src'));
+        let start;
+        viewer.addEventListener('touchstart', e => {
+          start = e.touches.length === 1 ? e.touches[0] : null;
+        }, {passive:true});
+        viewer.addEventListener('touchend', e => {
+          if (!start || e.touches.length || window.visualViewport?.scale > 1) return;
+          const dx = e.changedTouches[0].clientX-start.clientX;
+          const dy = e.changedTouches[0].clientY-start.clientY;
+          if (Math.abs(dx) > Math.max(55,Math.abs(dy)*1.6)) move(dx < 0 ? 1 : -1);
+          start = null;
+        }, {passive:true});
+    
+        return {layout,warm,dispose};
+      }
+      const artGallery = createGallery();
+
       // The helix uses the same native document track as the rest of the site.
       let journeyArt;
       function seekMilestone(progress) {
-        if (destination !== 2) return;
+        if (!compact && destination !== 2) return;
         window.scrollTo({top: tracks[2].anchor + progress * tracks[2].travel, behavior: 'instant'});
         readScroll();
       }
@@ -5310,7 +5864,10 @@
         // selection rests exactly face-on, even with a fractional viewport height.
         const start = Math.round(t.anchor * devicePixelRatio) / devicePixelRatio;
         const progress = clamp((state.scrollDistance - start) / Math.max(1, t.travel), 0, 1);
-        journeyArt.update(progress, destination === 2 && weights[2] > .001);
+        const visible = compact
+          ? state.scrollDistance + viewport >= t.anchor && state.scrollDistance <= t.end
+          : destination === 2 && weights[2] > .001;
+        journeyArt.update(progress, visible);
       }
 
       function updateNavigationIndicators(activeIdx) {
@@ -5358,7 +5915,7 @@
           el.style.visibility = 'visible';
           el.style.opacity = weight.toFixed(3);
           el.style.transform = weight === 1 ? 'none' : 'scale(' + scale.toFixed(4) + ')';
-          el.style.filter = weight > .99 ? 'none' : 'blur(' + ((1 - weight) * 9).toFixed(2) + 'px)';
+          el.style.filter = i === 4 || weight > .99 ? 'none' : 'blur(' + ((1 - weight) * 9).toFixed(2) + 'px)';
         });
         cyanMistVeil.style.opacity = (.18 * Math.sin(weights[active] * Math.PI)).toFixed(3);
         updateNavigationIndicators(active);
@@ -5370,11 +5927,12 @@
         const fromZ = state.currentZ;
         const start = performance.now();
         const initial = weights.slice();
+        const duration = index === 4 || initial[4] > 0 ? 460 : 680;
         destination = index;
         // Blend directly from the visible panels. Skipped sections never flash on screen,
         // and reversing direction halfway through a fade retains the current opacity.
         function advance(now) {
-          const u = immediate || reduceMotion.matches ? 1 : clamp((now - start) / 680, 0, 1);
+          const u = immediate || reduceMotion.matches ? 1 : clamp((now - start) / duration, 0, 1);
           const eased = u * u * (3 - 2 * u);
           state.currentZ = fromZ + (state.targetZ - fromZ) * eased;
           for (let i = 0; i < weights.length; i++) {
@@ -5386,19 +5944,96 @@
         advance(start);
       }
 
+      // The same content lives in normal document flow on phones and touch tablets.
+      const compactQuery = matchMedia('(max-width:1023px), (max-width:1366px) and (hover:none) and (pointer:coarse)');
+      const header = document.querySelector('body > header');
+      let compact = compactQuery.matches;
+      let viewport = 0;
+      function readCompactScroll() {
+        const y = Math.max(0, scrollY);
+        state.scrollDistance = y;
+        const focus = y + viewport * .22;
+        let index = 0;
+        while (index < tracks.length - 1 && focus >= tracks[index + 1].anchor) index++;
+        if (y >= tracks[5].end - 1) index = 5;
+        if (index !== destination) {
+          destination = index;
+          weights.fill(0);
+          weights[index] = 1;
+          sceneElements.forEach((el, i) => el.classList.toggle('is-interactive', i === index));
+          updateNavigationIndicators(index);
+        }
+        // A short initial gallery must also load on the way back from Contact.
+        const approaching = y + viewport * 1.25 >= tracks[4].anchor && y < tracks[5].anchor - 1;
+        artGallery.warm(approaching ? 4 : index);
+        const p = clamp(y / Math.max(1, tracks[5].anchor), 0, 1);
+        state.currentZ = state.targetZ = 20 + p * 1000;
+        syncJourney();
+      }
+
+      function measureCompact() {
+        const previous = tracks[destination];
+        const y = scrollY;
+        const resized = previous && previous.width !== innerWidth;
+        artGallery.layout();
+        if (!journeyArt && window.THREE) journeyArt = window.createJourneyArt?.(reduceMotion, seekMilestone);
+        const flight = journeyArt?.layout(true) || 0;
+        sceneElements[2].style.setProperty('--flight', flight + 'px');
+        const bar = header.offsetHeight;
+        viewport = Math.max(1, innerHeight - bar);
+        const origin = scrollY - bar;
+        tracks = sceneElements.map((el, i) => {
+          const rect = el.getBoundingClientRect();
+          const anchor = Math.max(0, origin + rect.top);
+          return {anchor, end:anchor + rect.height, width:innerWidth, travel:i === 2 ? flight : 0};
+        });
+        tracks[5].end = Math.max(0, tracks[5].end - viewport);
+        // Keep the current section in view when rotating a phone. Height-only
+        // resizes leave browser keyboard focus and normal scroll handling alone.
+        if (resized) {
+          const current = tracks[destination];
+          const fraction = clamp((y - previous.anchor) / Math.max(1, previous.end - previous.anchor), 0, 1);
+          const target = current.anchor + fraction * (current.end - current.anchor);
+          window.scrollTo(0, Math.round(target));
+        }
+        readCompactScroll();
+      }
+
       function measure() {
+        if (compact !== compactQuery.matches) {
+          const previous = destination;
+          compact = compactQuery.matches;
+          cancelAnimationFrame(transitionFrame);
+          transitionFrame = 0;
+          weights.fill(0);
+          destination = -1;
+          tracks = [];
+          document.body.style.height = '';
+          cyanMistVeil.style.opacity = '0';
+          sceneElements.forEach((el,i) => {
+            el.inert = false;
+            for (const name of ['opacity','visibility','transform','filter','--flight']) el.style.removeProperty(name);
+            panels[i].scrollTop = 0;
+          });
+          measure();
+          if (previous >= 0) jumpToScene(previous);
+          return;
+        }
+        if (compact) return measureCompact();
+        artGallery.layout();
         const old = tracks[destination];
         const offset = old ? scrollY - old.anchor : 0;
         if (!journeyArt && window.THREE) journeyArt = window.createJourneyArt?.(reduceMotion, seekMilestone);
         const flight = journeyArt?.layout() || 0;
         let top = 0;
         const margin = clamp(innerHeight * .23, 145, 230);
+        const artMargin = clamp(innerHeight * .085, 48, 84);
         tracks = panels.map((el, i) => {
           const overflow = Math.max(0, el.scrollHeight - el.clientHeight);
-          const anchor = top + (i === 0 ? 0 : margin);
+          const anchor = top + (i === 0 ? 0 : i >= 4 ? artMargin : margin);
           const travel = i === 2 && flight ? flight : overflow;
-          const end = anchor + travel + (i === panels.length - 1 ? 0 : margin);
-          const track = {top, anchor, overflow, travel, end, flight: i === 2 && flight > 0};
+          const end = anchor + travel + (i === panels.length - 1 ? 0 : i >= 3 ? artMargin : margin);
+          const track = {top, anchor, overflow, travel, end, width:el.clientWidth, flight: i === 2 && flight > 0};
           top = end;
           return track;
         });
@@ -5406,8 +6041,13 @@
         if (document.body.style.height !== height + 'px') document.body.style.height = height + 'px';
         if (old) {
           const active = tracks[destination];
-          const nextOffset = destination === 2 && (active.flight || old.flight) && offset > 0 && offset <= old.travel
-            ? clamp(offset / Math.max(old.travel, 1), 0, 1) * active.travel : offset;
+          let nextOffset = offset;
+          const resizingArt = destination === 4 && old.width !== active.width;
+          if ((resizingArt || (destination === 2 && (active.flight || old.flight))) && offset > 0 && old.travel > 0) {
+            nextOffset = offset <= old.travel
+              ? offset / old.travel * active.travel
+              : active.travel + offset - old.travel;
+          }
           const y = clamp(active.anchor + nextOffset, Math.ceil(active.top), Math.ceil(active.end) - 1);
           if (Math.abs(scrollY - y) > 1) window.scrollTo(0, y);
         }
@@ -5416,10 +6056,12 @@
       }
 
       function readScroll() {
+        if (compact) return readCompactScroll();
         const y = clamp(scrollY, 0, tracks[tracks.length - 1].end);
         state.scrollDistance = y;
         let index = tracks.findIndex(t => y < t.end);
         if (index < 0) index = tracks.length - 1;
+        artGallery.warm(index);
         const t = tracks[index];
         const travel = clamp(y - t.anchor, 0, t.travel);
         if (!t.flight) {
@@ -5441,12 +6083,11 @@
         readScroll();
       }
       function sceneIndex(id) {
-        return SCENES.findIndex(scene => scene.id === (id === 4 ? 3 : id));
+        return SCENES.findIndex(scene => scene.id === id);
       }
       function restoreFragment() {
         const id = location.hash.slice(1);
         if (id === 'skills') return jumpToScene(1);
-        if (id === 'gallery') return jumpToScene(3);
         if (/^scene-[0-5]$/.test(id)) return jumpToScene(sceneIndex(Number(id.slice(-1))));
         jumpToScene(slugs.indexOf(id));
       }
@@ -5456,7 +6097,7 @@
       // Tabbing to a link below the visible edge must move the document as well.
       for (const [index, panel] of panels.entries()) {
         panel.addEventListener('focusin', event => {
-          if (index !== destination || tracks[index].flight) return;
+          if (compact || index !== destination || tracks[index].flight) return;
           const v = panel.getBoundingClientRect(), r = event.target.getBoundingClientRect();
           const change = r.bottom > v.bottom ? r.bottom - v.bottom + 6 : r.top < v.top ? r.top - v.top - 6 : 0;
           if (change) window.scrollTo(0, tracks[index].anchor + clamp(panel.scrollTop + change, 0, tracks[index].overflow));
@@ -5803,7 +6444,7 @@
         }
         document.getElementById('project-count').textContent = count + (count === 1 ? ' project' : ' projects');
         measure();
-        if (destination === 3) jumpToScene(3);
+        if (!compact && destination === 3) jumpToScene(3);
       }
       filters.forEach(btn => btn.addEventListener('click', () => filterWork(btn)));
 
@@ -5897,9 +6538,52 @@
       measure();
       if (location.hash) restoreFragment();
       document.fonts.ready.then(measure);
-      const observer = new ResizeObserver(measure);
+      // Changes to the gallery height only affect the end of this track and
+      // the Contact offset. Never rebuild the Journey or reset scroll on each image.
+      function updateArtworkTrack() {
+        const panel = panels[4], art = tracks[4], contact = tracks[5];
+        if (compact) {
+          const rect = sceneElements[5].getBoundingClientRect();
+          const anchor = scrollY + rect.top - header.offsetHeight;
+          const delta = anchor - contact.anchor;
+          const readingContact = scrollY >= contact.anchor - 1;
+          art.end = contact.anchor = anchor;
+          contact.end = anchor + rect.height - viewport;
+          if (readingContact && Math.abs(delta) > .5) window.scrollTo(0, scrollY + delta);
+          readCompactScroll();
+          return;
+        }
+        const overflow = Math.max(0,panel.scrollHeight - panel.clientHeight);
+        const delta = overflow - art.travel;
+        if (!delta) return;
+        const y = scrollY;
+        const inContact = y >= contact.top;
+        art.travel = art.overflow = overflow;
+        art.end += delta;
+        contact.top += delta;
+        contact.anchor += delta;
+        contact.end += delta;
+        document.body.style.height = (Math.ceil(contact.end) + document.documentElement.clientHeight) + 'px';
+        if (inContact) window.scrollTo({top:y + delta,behavior:'instant'});
+        readScroll();
+      }
+      const observer = new ResizeObserver(entries => {
+        if (entries.every(entry => entry.target.id === 'art-grid')) updateArtworkTrack();
+        else measure();
+      });
       for (const panel of panels) for (const child of panel.children) observer.observe(child);
-      window.addEventListener('resize', measure);
+      // The stable viewport unit keeps Journey still as the address bar slides.
+      // Coalesce viewport changes, including keyboard opening and rotation.
+      let resizeFrame = 0;
+      function resizePage() {
+        if (!compact && !compactQuery.matches) return measure();
+        if (!resizeFrame) resizeFrame = requestAnimationFrame(() => {
+          resizeFrame = 0;
+          measure();
+        });
+      }
+      compactQuery.addEventListener('change', measure);
+      window.addEventListener('resize', resizePage);
       window.addEventListener('scroll', readScroll, {passive: true});
       window.addEventListener('hashchange', restoreFragment);
       function refreshJourney() {measure()}
@@ -5912,6 +6596,10 @@
         journeyArt?.update(0, false);
         if (!event.persisted) {
           observer.disconnect();
+          cancelAnimationFrame(resizeFrame);
+          compactQuery.removeEventListener('change', measure);
+          window.removeEventListener('resize', resizePage);
+          artGallery.dispose();
           journeyArt?.dispose();
           reduceMotion.removeEventListener('change', refreshJourney);
           document.removeEventListener('visibilitychange', syncJourney);
